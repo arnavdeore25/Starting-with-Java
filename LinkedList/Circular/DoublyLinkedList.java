@@ -48,6 +48,23 @@ public class DoublyLinkedList {
         newNode.next=head;
     }
 
+    public void insertAtPosition(int value, int position)
+    {
+        Node newNode = new Node(value);
+        Node temp = head;
+        int count = 1;
+        do{
+            temp=temp.next;
+            count++;
+        }while(count<position-1 && temp.next!=head);
+
+        newNode.next = temp.next;
+        newNode.prev = temp;
+        temp.next=newNode;
+        temp.next.prev = newNode;
+
+
+    }
     public void displayList()
     {
         Node temp = head;
@@ -65,7 +82,9 @@ public class DoublyLinkedList {
         dl.insertEnd(40);
         dl.insertBegin(100);
         dl.insertEnd(90);
+        dl.insertAtPosition(101, 10);
         dl.displayList();
+        
     }
     
 }
