@@ -2,6 +2,6 @@
 Return the number of subarrays of nums in which target is the majority element. */
 
 
-public class MajorityElement {
+public class MajoritySubarray {
 
 }
