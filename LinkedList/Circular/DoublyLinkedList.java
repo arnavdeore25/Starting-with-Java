@@ -66,9 +66,37 @@ public class DoublyLinkedList {
         newNode.prev = temp;
         temp.next=newNode;
         temp.next.prev = newNode;
-
-
     }
+
+    public void delete(int position)
+    {
+        Node temp = head;
+        int count = 1;
+        if(position==1)
+        {
+            if(head.next == head)
+            {
+                head = null;
+            }
+            else
+            {
+                Node last = head.prev;
+                head = head.next;
+                head.prev = last;
+                last.next = head;
+            }
+            return;
+
+        }
+
+        do{
+            temp=temp.next;
+            count++;
+        }while(count<position-1 && temp.next!=head);
+        temp.next = temp.next.next;
+        temp.next.prev=temp;
+    }
+
     public void displayList()
     {
         Node temp = head;
@@ -87,6 +115,7 @@ public class DoublyLinkedList {
         dl.insertBegin(100);
         dl.insertEnd(90);
         dl.insertAtPosition(101, 1);
+        dl.delete(4);
         dl.displayList();
         
     }
