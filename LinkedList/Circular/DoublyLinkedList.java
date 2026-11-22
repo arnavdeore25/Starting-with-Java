@@ -50,6 +50,10 @@ public class DoublyLinkedList {
 
     public void insertAtPosition(int value, int position)
     {
+         if (position == 1) {
+            insertBegin(value);
+            return;
+        }
         Node newNode = new Node(value);
         Node temp = head;
         int count = 1;
@@ -82,7 +86,7 @@ public class DoublyLinkedList {
         dl.insertEnd(40);
         dl.insertBegin(100);
         dl.insertEnd(90);
-        dl.insertAtPosition(101, 10);
+        dl.insertAtPosition(101, 1);
         dl.displayList();
         
     }
