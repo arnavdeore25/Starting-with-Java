@@ -23,6 +23,37 @@ Game Rules
 
 */
 
+import java.util.*;
 public class JosephusSurvival {
-    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter total participants: ");
+        int noOfParticipants = sc.nextInt();
+        System.out.println("Enter elimination interval: ");
+        int intervalValue = sc.nextInt();
+        ArrayList<Integer> participant = new ArrayList<>();
+        ArrayList<Integer> elinimated = new ArrayList<>();
+        for(int i=1; i<=noOfParticipants; i++)
+        {
+            participant.add(i);
+        }
+        System.out.print("\n\nGame Starts\n\n");
+        System.out.println("All Participants: "+ participant);
+        int i =0; 
+        int round = 1;
+        while(participant.size()!=1)
+        {
+            i = (i + intervalValue - 1)%participant.size();
+            int removed = participant.remove(i);
+            elinimated.add(removed);
+            System.out.println("Round "+round+": Participant "+removed+ " eliminated");
+            round++;
+        }
+        System.out.println("Elimination order = "+elinimated);
+        System.out.println("Total elimination participants = "+(noOfParticipants-1));
+        System.out.println("\nWinner = Participant "+participant.get(0));
+        System.out.println("Game Finished");
+        sc.close();
+
+    }
 }
