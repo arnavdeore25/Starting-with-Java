@@ -1,0 +1,69 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+
+        while (true) {
+
+            System.out.println("\n================================");
+            System.out.println("       PERSONAL EXPENSE TRACKER");
+            System.out.println("================================");
+
+            System.out.println("1. Add Expense");
+            System.out.println("2. View All Expenses");
+            System.out.println("3. Search Expense");
+            System.out.println("4. Delete Expense");
+            System.out.println("5. Total Expenses");
+            System.out.println("6. Expenses by Category");
+            System.out.println("7. Exit");
+
+            System.out.print("\nEnter your choice: ");
+            int choice;
+            try {
+                choice = Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid choice. Enter a number from 1 to 7.");
+                continue;
+            }
+
+            switch (choice) {
+
+                case 1:
+                    addExpense(sc);
+                    break;
+
+                case 2:
+                    viewExpenses();
+                    break;
+
+                case 3:
+                    searchExpense(sc);
+                    break;
+
+                case 4:
+                    deleteExpense(sc);
+                    break;
+
+                case 5:
+                    calculateTotal();
+                    break;
+
+                case 6:
+                    expensesByCategory(sc);
+                    break;
+
+                case 7:
+                    System.out.println("Thank you for using Expense Tracker!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+        }
+    }
+}
