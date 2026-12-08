@@ -8,6 +8,7 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        ExpenseManager manager = new ExpenseManager();
 
         while (true) {
 
@@ -35,27 +36,27 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    addExpense(sc);
+                    manager.addExpense(sc);
                     break;
 
                 case 2:
-                    viewExpenses();
+                    manager.viewExpenses();
                     break;
 
                 case 3:
-                    searchExpense(sc);
+                    manager.searchExpense(sc);
                     break;
 
                 case 4:
-                    deleteExpense(sc);
+                    manager.deleteExpense(sc);
                     break;
 
                 case 5:
-                    calculateTotal();
+                    manager.calculateTotal();
                     break;
 
                 case 6:
-                    expensesByCategory(sc);
+                    manager.expensesByCategory(sc);
                     break;
 
                 case 7:
@@ -70,6 +71,9 @@ public class Main {
     }
 }
 
+class ExpenseManager {
+    private final List<Expense> expenses = new ArrayList<>();
+    private int nextId = 1;
 
     void addExpense(Scanner sc) {
         System.out.print("Enter amount: ");
@@ -83,7 +87,7 @@ public class Main {
             String category = sc.nextLine().trim();
             System.out.print("Enter description: ");
             String description = sc.nextLine().trim();
-           add(new (nextId++, amount, category, description));
+            expenses.add(new Expense(nextId++, amount, category, description));
             System.out.println("Expense added.");
         } catch (NumberFormatException e) {
             System.out.println("Invalid amount.");
@@ -154,3 +158,23 @@ public class Main {
         }
     }
 
+    private static class Expense {
+        private final int id;
+        private final double amount;
+        private final String category;
+        private final String description;
+
+        private Expense(int id, double amount, String category, String description) {
+            this.id = id;
+            this.amount = amount;
+            this.category = category;
+            this.description = description;
+        }
+
+        @Override
+        public String toString() {
+            return String.format(Locale.ROOT, "ID: %d | Amount: %.2f | Category: %s | Description: %s",
+                    id, amount, category, description);
+        }
+    }
+}
