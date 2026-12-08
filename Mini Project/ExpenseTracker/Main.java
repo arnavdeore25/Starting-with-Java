@@ -51,7 +51,7 @@ public class Main {
                     break;
 
                 case 5:
-                    .calculateTotal();
+                    calculateTotal();
                     break;
 
                 case 6:
@@ -83,11 +83,20 @@ public class Main {
             String category = sc.nextLine().trim();
             System.out.print("Enter description: ");
             String description = sc.nextLine().trim();
-            add(new (nextId++, amount, category, description));
+           add(new (nextId++, amount, category, description));
             System.out.println("Expense added.");
         } catch (NumberFormatException e) {
             System.out.println("Invalid amount.");
         }
     }
 
+    void viewExpenses() {
+        if (expenses.isEmpty()) {
+            System.out.println("No expenses found.");
+            return;
+        }
+        for (Expense expense : expenses) {
+            System.out.println(expense);
+        }
+    }
 
