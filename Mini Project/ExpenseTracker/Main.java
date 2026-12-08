@@ -100,3 +100,29 @@ public class Main {
         }
     }
 
+    void searchExpense(Scanner sc) {
+        System.out.print("Enter a category or description to search: ");
+        String query = sc.nextLine().trim().toLowerCase(Locale.ROOT);
+        boolean found = false;
+        for (Expense expense : expenses) {
+            if (expense.category.toLowerCase(Locale.ROOT).contains(query)
+                    || expense.description.toLowerCase(Locale.ROOT).contains(query)) {
+                System.out.println(expense);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No matching expenses found.");
+        }
+    }
+
+    void deleteExpense(Scanner sc) {
+        System.out.print("Enter expense ID to delete: ");
+        try {
+            int id = Integer.parseInt(sc.nextLine().trim());
+            boolean removed = expenses.removeIf(expense -> expense.id == id);
+            System.out.println(removed ? "Expense deleted." : "Expense not found.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid expense ID.");
+        }
+    }
