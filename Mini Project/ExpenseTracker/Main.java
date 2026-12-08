@@ -9,7 +9,6 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-
         while (true) {
 
             System.out.println("\n================================");
@@ -52,7 +51,7 @@ public class Main {
                     break;
 
                 case 5:
-                    calculateTotal();
+                    .calculateTotal();
                     break;
 
                 case 6:
@@ -70,3 +69,25 @@ public class Main {
         }
     }
 }
+
+
+    void addExpense(Scanner sc) {
+        System.out.print("Enter amount: ");
+        try {
+            double amount = Double.parseDouble(sc.nextLine().trim());
+            if (amount <= 0) {
+                System.out.println("Amount must be greater than zero.");
+                return;
+            }
+            System.out.print("Enter category: ");
+            String category = sc.nextLine().trim();
+            System.out.print("Enter description: ");
+            String description = sc.nextLine().trim();
+            add(new (nextId++, amount, category, description));
+            System.out.println("Expense added.");
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid amount.");
+        }
+    }
+
+
