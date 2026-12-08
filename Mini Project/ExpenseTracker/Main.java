@@ -126,3 +126,31 @@ public class Main {
             System.out.println("Invalid expense ID.");
         }
     }
+
+    void calculateTotal() {
+        double total = 0;
+        for (Expense expense : expenses) {
+            total += expense.amount;
+        }
+        System.out.printf("Total expenses: %.2f%n", total);
+    }
+
+    void expensesByCategory(Scanner sc) {
+        System.out.print("Enter category: ");
+        String category = sc.nextLine().trim();
+        double total = 0;
+        boolean found = false;
+        for (Expense expense : expenses) {
+            if (expense.category.equalsIgnoreCase(category)) {
+                System.out.println(expense);
+                total += expense.amount;
+                found = true;
+            }
+        }
+        if (found) {
+            System.out.printf("Category total: %.2f%n", total);
+        } else {
+            System.out.println("No expenses found in that category.");
+        }
+    }
+
